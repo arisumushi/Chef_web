@@ -1311,7 +1311,7 @@ html:has(.rules-page) {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 60%;
+  width: 55%;
   pointer-events: none;
 }
 
@@ -1327,7 +1327,7 @@ html:has(.rules-page) {
 .talk-bubble {
   position: absolute;
   left: 4%;
-  bottom: 28%;
+  bottom: 22;
   z-index: 2;
   width: 34%;
   aspect-ratio: 1.6;
@@ -1591,6 +1591,55 @@ html:has(.rules-page) {
     scale: 1;
     opacity: 1;
   }
+}
+
+/* ---- 勾選題 ---- */
+.role-field {
+  display: flex;
+  gap: 10%;
+  margin: 0 0 6%;
+  padding: 0;
+  border: none;
+}
+
+.signup-form .role-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0;
+  font-size: min(1.5vw, 20px);
+  cursor: pointer;
+}
+
+/* 把瀏覽器原本的小圓點藏起來 */
+.role-option input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* 自己畫的方框 */
+.role-box {
+  position: relative;
+  width: 1.6em;
+  aspect-ratio: 1;
+  border: 2px solid #ff38ea;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* 選到時：方框裡出現勾勾 */
+.role-option input:checked + .role-box::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff38ea;
+  font-weight: bold;
 }
 
 /* ===== 報名成功 ===== */
