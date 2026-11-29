@@ -1,0 +1,2010 @@
+/* ========== 頁面跳轉轉場動畫 ========== */
+@view-transition {
+  navigation: auto;
+}
+
+/* ========== 字型 ========== */
+@font-face {
+  font-family: "MyFont";
+  src: url("font\\SweiSpringSugarCJKjp-Medium.woff2") format("woff2");;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PixelFont";
+  src: url("font\\Cubic.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* ========== 全站基本設定 ========== */
+body {
+  margin: 0;
+  font-family: "MyFont", sans-serif;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+section {
+  scroll-margin-top: 100px;
+}
+
+/* ========== 導覽列 ========== */
+.site-nav {
+  position: fixed;
+  /* 固定在畫面上，不跟著捲動 */
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  /* 疊在所有東西上面 */
+  transform: translateY(-150%);
+  /* 平常先藏到畫面上方外面 */
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  view-transition-name: site-nav;
+}
+
+::view-transition-group(site-nav) {
+  animation: none;
+}
+
+.site-nav.show {
+  transform: translateY(0);
+  /* 加上 show 時滑下來 */
+  opacity: 1;
+}
+
+/* ========== 導覽列 ========== */
+nav {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* 主按鈕 */
+@property --hole {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.nav-btn {
+  position: relative;
+  display: inline-block;
+  border: 2px solid #08E1A1;
+  border-radius: 999px;
+  padding: 6px 20px;
+  color: #000000;
+  text-decoration: none;
+  background: radial-gradient(circle, transparent var(--hole), #08E1A1 var(--hole));
+  transition: --hole 0.4s ease-out, color 0.3s;
+}
+
+.nav-btn:hover {
+  color: #7F7F7F;
+}
+
+.nav-btn:hover,
+.nav-btn.active,
+.dropdown:hover>.nav-btn {
+  --hole: 110%;
+}
+
+/* 滑進小選單時：主按鈕的字變回黑色 */
+.dropdown:has(.submenu:hover)>.nav-btn {
+  color: #000000;
+}
+
+/* ========== 小選單 ========== */
+.dropdown {
+  position: relative;
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding-top: 13px;
+  /* 用 padding 不用 margin，滑鼠往下移時才不會斷掉 */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+
+.dropdown:hover .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.submenu a {
+  background: #ffffff00;
+  border: 2px solid #FF7DF3;
+  border-radius: 999px;
+  padding: 6px 8px;
+  color: #000000;
+  text-decoration: none;
+  white-space: nowrap;
+  /* 字不要換行 */
+  transition: color 0.2s;
+  text-align: center;
+}
+
+.submenu a:hover {
+  color: #0000007f;
+}
+
+nav a.active {
+  background: rgba(255, 255, 255, 0);
+  /* 底色變淡，只剩綠色外框 */
+}
+
+
+/* ========== 背景（封面＋左右交替的藍色雲團） ========== */
+.page-bg {
+  background-color: #FEFEFE;
+  background-image:
+    /* 封面標題後面那團 */
+    /* 這裡的 1000px 是半徑，50% 250px 是圓心位置，40% 是顏色漸變到透明的距離，75% 是完全透明的距離 */
+    radial-gradient(circle 1000px at 50% 250px, #42A5F6 40%, transparent 75%),
+
+    radial-gradient(circle 1000px at -10% 1500px, #42A5F6 40%, transparent 75%),
+
+    radial-gradient(circle 1000px at 110% 2100px, #42A5F6 40%, transparent 75%),
+
+    radial-gradient(circle 1000px at -5% 3200px, #42A5F6 40%, transparent 75%);
+  overflow-x: clip;
+  /* 只裁掉左右超出畫面的部分，上下可以自由延伸 */
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== 封面 ========== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sakura {
+  position: absolute;
+  ;
+  pointer-events: none;
+}
+
+.sakura-left {
+  left: 0%;
+  top: 1;
+  width: 40%;
+}
+
+.sakura-right {
+  right: 0%;
+  top: 0;
+  width: 55%;
+}
+
+.hero-title {
+  position: relative;
+  z-index: 1;
+  width: 45%;
+  animation: fadeUp 1s ease-out;
+}
+
+.hero-title img {
+  width: 100%;
+  display: block;
+}
+
+/* ========== 開場櫻花 ========== */
+.petal {
+  position: fixed;
+  top: -40px;
+  /* 從畫面上方外面開始 */
+  width: 14px;
+  height: 10px;
+  background: #FAB9E1;
+  border-radius: 100% 0 100% 0;
+  /* 花瓣形狀 */
+  opacity: 1;
+  pointer-events: none;
+  z-index: 20;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--drift), 110vh) rotate(var(--spin));
+    opacity: 0.8;
+  }
+}
+
+/* ========== 內容區 ========== */
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ========== 賽事簡介 ========== */
+.intro {
+  padding: 300px 0;
+  /* 上下各 80px 的空白 */
+  text-align: center;
+}
+
+.tagline {
+  color: #FB75CF;
+  font-size: 35px;
+  text-align: left;
+  /* 小標靠左，跟設計稿一樣 */
+}
+
+.intro-img {
+  width: 70%;
+  display: block;
+  margin: 0 auto;
+  /* 圖片置中 */
+  margin-top: 50px;
+}
+
+.poster {
+  width: 70%;
+  display: block;
+  margin: 70px auto 0;
+  /* 上方隔開 60px，左右置中 */
+
+}
+
+
+.reveal-lines {
+  margin-top: 50px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.reveal-lines p.gap {
+  margin-top: 48px;
+  /* 跟上一行拉開距離 */
+}
+
+.reveal-lines p.bold {
+  font-weight: bold;
+}
+
+.reveal-lines p.pink {
+  color: #FB75CF;
+  font-size: 30px;
+}
+
+/* ========== 比賽介紹 效果========== */
+.reveal {
+  opacity: 0;
+  translate: 0 30px;
+  /*左右 上下移動*/
+  transition: opacity 0.8s ease, translate 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ========== 嘉賓介紹 照片 ========== */
+/* 整組當作色帶的圖層，色帶才不會蓋到別人的照片 */
+.people-group {
+  isolation: isolate;
+  overflow: clip;
+}
+
+.person {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 0 10%;
+}
+
+.person:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+
+/* 梯形 */
+.person:nth-of-type(odd)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -40%;
+  /*(w-100%)/2 */
+  width: 180%;
+  top: -40vh;
+  /*-h/2*/
+  height: 80vh;
+  background: #42A5F6;
+  border-radius: 70px;
+  /* 邊角圓角 */
+  filter: blur(40px);
+  transform: perspective(1200px) rotateY(25deg);
+  /* 左大右小 */
+}
+
+/* 第 3、7、11⋯位：方向反過來，左小右大 */
+.person:nth-of-type(4n+3)::before {
+  transform: perspective(1200px) rotateY(-25deg);
+}
+
+/* ---------- 人物版面：照片區 ---------- */
+.photo-wrap {
+  position: absolute;
+  left: 9%;
+  top: var(--photo-top, 50%);
+  transform: translateY(-50%);
+}
+
+.person-photo {
+  height: var(--photo-h, 88vh);     /* 沒設定的人維持 88vh */
+  width: auto;
+  display: block;
+}
+
+/* 燒賣：--x --y 燒賣「中心」在照片上的位置，--w 是寬度 */
+.face {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  transform: translate(-50%, -50%);
+}
+
+/* 連線：座標 0～100 對應照片的寬高百分比 */
+.zoom-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.zoom-line line,
+.zoom-line polyline {
+  fill: none;                       /* 有轉角的線不要填色 */
+  stroke: #ff38ea;
+  stroke-width: 0.35;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.detail {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  border: 2px solid #FF38EA;
+}
+
+.detail img {
+  display: block;
+  width: 100%;
+}
+
+/* 方框上方的粉紅長方形 */
+.detail::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  /* 貼在方框的上緣外面 */
+  left: -2px;
+  /* 往左補回邊框的粗細，跟外框切齊 */
+  width: 48%;
+  height: 12%;
+  background: #ff38ea;
+}
+
+/* ---------- 人物版面：文字區 ---------- */
+.person-info {
+  position: absolute;
+  left: 38%;
+  right: 3%;
+  top: 0;
+  bottom: 0;
+}
+
+.person-info>* {
+  position: absolute;
+  margin: 0;
+}
+
+.num {
+  left: 0;
+  top: 25%;
+  transform: translateY(-50%);
+  width: 3vw;
+  /* 正方形的邊長 */
+  aspect-ratio: 1;
+  /* 高度跟寬度比例 */
+  display: flex;
+  align-items: center;
+  /* 文字上下置中 */
+  justify-content: center;
+  /* 文字左右置中 */
+  background: #FF7DF3;
+  color: #fff;
+  font-family: "PixelFont", monospace;
+  font-size: 1.1vw;
+}
+
+.name {
+  left: 10%;
+  top: 25%;
+  font-size: 2vw;
+  font-weight: normal;
+  transform: translateY(-50%);
+}
+
+.dish {
+  left: 4%;
+  top: 43%;
+  font-size: 5.6vw;
+  font-weight: normal;
+}
+
+.dish-en {
+  right: 10%;
+  top: 60%;
+  font-family: "PixelFont", monospace;
+  font-size: 3.2vw;
+}
+
+/*下滑出現動畫*/
+.person .num {
+  transition-delay: 0.1s;
+}
+
+.person .dish {
+  transition-delay: 0.3s;
+}
+
+.person .dish-en {
+  transition-delay: 0.5s;
+}
+
+.person-intro {
+  left: 10%;
+  top: 30%;
+  font-size: 1.5vw;
+  line-height: 2;
+}
+
+.person-intro p {
+  margin: 0;
+}
+
+/*行距用line height控制*/
+
+.motto {
+  left: 38%;
+  top: 61%;
+  color: #0983FB;
+  font-size: 5.4vw;
+}
+
+.motto span {
+  display: inline-block;
+  transform: skewX(-20deg);
+  /* 傾斜角度 */
+}
+
+.motto-small {
+  left: 37%;
+  top: 73%;
+  list-style: none;
+  padding: 0;
+  color: #0983FB;
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  /*粗細*/
+  font-size: 2.8vw;
+  line-height: 1.3;
+}
+
+/* 四散小字：--x --y 是在整個人物區塊的位置 */
+.scatter {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  margin: 0;
+  font-family: "PixelFont", monospace;
+  font-size: 1.6vw;
+}
+
+/* ---------- 揭曉前／後的切換 ---------- */
+.after-only {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.revealed .after-only {
+  opacity: 1;
+  visibility: visible;
+}
+
+.person.dissolving .dish,
+.person.dissolving .dish-en {
+  scale: 0;
+  opacity: 0;
+  transition: scale var(--shrink-time) ease-in, opacity var(--shrink-time) ease-in;
+  transition-delay: 0s;
+}
+
+/*人物動畫*/
+.photo-wrap {
+  --zoom: 1.3;
+  /* 放大倍率 */
+  --grow-time: 2.8s;
+  /* 放大花的時間 */
+  --fade-time: 0.4s;
+  /* 淡回原本大小花的時間 */
+  left: var(--photo-x, 9%);
+}
+
+.photo-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+/* 分身：先放大，放大完才開始淡出 */
+.revealed .photo-ghost {
+  opacity: 1;
+  animation:
+    ghostGrow var(--grow-time) ease-out forwards,
+    ghostFade var(--fade-time) ease-in var(--grow-time) both;
+}
+
+@keyframes ghostGrow {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(var(--zoom));
+  }
+}
+
+@keyframes ghostFade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* 原本的照片：等放大完，才跟著分身淡出的時間一起浮現 */
+.revealed .photo-main {
+  animation: photoBack var(--fade-time) ease-in var(--grow-time) both;
+}
+
+@keyframes photoBack {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- 燒賣消失 ---------- */
+.person {
+  --dissolve-time: 1.2s;
+  /* 燒賣消失的時間 */
+  --shrink-time: 0.8s;
+  /* 大字縮小消失的時間 */
+}
+
+.face {
+  cursor: pointer;
+  /* 遮罩：中間透明的洞大小由 --hole 決定，洞裡的部分會被挖掉 */
+  -webkit-mask-image: radial-gradient(circle, transparent var(--hole), #000 var(--hole));
+  mask-image: radial-gradient(circle, transparent var(--hole), #000 var(--hole));
+}
+
+.dissolving .face {
+  animation: faceDissolve var(--dissolve-time) ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes faceDissolve {
+  from {
+    --hole: 0%;
+  }
+
+  to {
+    --hole: 101%;
+  }
+}
+
+/* ---------- 人物揭曉後的時間軸 ---------- */
+.person {
+  --line-start: 0.4s;
+  /* 連線 */
+  --line-time: 0.5s;
+  --detail-start: 0.9s;
+  /* 放大鏡方框 */
+  --name-start: 0.6s;
+  /* 名字 */
+  --intro-start: 1s;
+  /* 簡介 */
+  --wave: 0.03s;
+  /* 海浪：每個字之間差多久 */
+  --scatter-start: 1.6s;
+  /* 黑色小字 */
+  --type-speed: 0.06s;
+  /* 打字機：每個字之間差多久 */
+  --motto-start: 2.2s;
+  /* 大格言 */
+  --small-start: 3.5s;
+  /* 小格言 */
+}
+
+/*detail線動畫*/
+.zoom-line line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  /* 一開始整條藏起來 */
+}
+
+.revealed .zoom-line line,
+.revealed .zoom-line polyline {
+  animation: drawLine var(--line-time) ease-out var(--line-start) forwards;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.detail {
+  transform-origin: left var(--origin-y, 0%);
+}
+
+.revealed .detail {
+  animation: detailPop 0.4s ease-out var(--detail-start) both;
+}
+
+@keyframes detailPop {
+  from {
+    scale: 0;
+  }
+
+  to {
+    scale: 1;
+  }
+}
+
+/*名子簡介動畫*/
+.char {
+  display: inline-block;
+  white-space: pre;
+  /* 保留空格 */
+}
+
+.name {
+  --start: var(--name-start);
+}
+
+.person-intro {
+  --start: var(--intro-start);
+}
+
+.revealed .name .char,
+.revealed .person-intro .char {
+  animation: charRise 0.5s ease-out backwards;
+  animation-delay: calc(var(--start) + var(--i) * var(--wave));
+}
+
+@keyframes charRise {
+  from {
+    opacity: 0;
+    translate: 0 0.6em;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/*打字機小字動畫*/
+.scatter {
+  --start: var(--scatter-start);
+  white-space: nowrap;
+}
+
+.revealed .scatter .char {
+  animation: typeIn 0.01s steps(1) backwards;
+  animation-delay: calc(var(--start) + var(--i) * var(--type-speed));
+}
+
+@keyframes typeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/*格言(大(彈跳*/
+.revealed .motto {
+  animation: mottoBounce 1.5s var(--motto-start) both;
+}
+
+@keyframes mottoBounce {
+  0% {
+    opacity: 0;
+    translate: -35% -300%;
+    animation-timing-function: ease-in;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  35% {
+    translate: -24% 0;
+    animation-timing-function: ease-out;
+  }
+
+  /* 第 1 次落地 */
+  52% {
+    translate: -18% -60%;
+    animation-timing-function: ease-in;
+  }
+
+  /* 第 1 彈 */
+  66% {
+    translate: -12% 0;
+    animation-timing-function: ease-out;
+  }
+
+  /* 第 2 次落地 */
+  75% {
+    translate: -8% -30%;
+    animation-timing-function: ease-in;
+  }
+
+  /* 第 2 彈 */
+  84% {
+    translate: -5% 0;
+    animation-timing-function: ease-out;
+  }
+
+  /* 第 3 次落地 */
+  93% {
+    translate: -2% -10%;
+    animation-timing-function: ease-in;
+  }
+
+  /* 第 3 彈*/
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* 停下來 */
+}
+
+/*格言(小(上到下*/
+.motto-small li:nth-child(2) {
+  --n: 1;
+}
+
+.motto-small li:nth-child(3) {
+  --n: 2;
+}
+
+.revealed .motto-small li {
+  animation: wipeDown 0.5s ease-out both;
+  animation-delay: calc(var(--small-start) + var(--n, 0) * 0.2s);
+}
+
+@keyframes wipeDown {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  /* 下面全部裁掉 */
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* 完整露出 */
+}
+
+/* ========== 右邊版（第偶數個） ========== */
+.person:nth-of-type(even) .photo-wrap {
+  left: auto;
+  right: var(--photo-x, 4%);
+}
+
+.person:nth-of-type(even) .person-info {
+  left: 15%;
+  right: 40%;
+}
+
+.person:nth-of-type(even) .num     { left: 5%;  top: 25%; }
+.person:nth-of-type(even) .name    { left: 15%; top: 25%; }
+.person:nth-of-type(even) .dish    { left: 12%; top: 34%; }
+.person:nth-of-type(even) .dish-en { left: auto; right: 4%; top: 50%; }
+.person:nth-of-type(even) .person-intro { left: 15%; top: 34%; }
+
+.person:nth-of-type(even) .motto {
+  left: -20%;
+  right: auto;
+  top: 53%;
+  white-space: nowrap;      /* 英文格言不要被擠成兩行 */
+}
+
+.person:nth-of-type(even) .motto-small {
+  left: -20%;
+  top: 66%;
+}
+
+/* 放大鏡方框：連線接在方框右邊，所以從右邊長出來 */
+.person:nth-of-type(even) .detail {
+  transform-origin: right var(--origin-y, 0%);
+}
+
+/* ---------- 飛刀 ---------- */
+.knives {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* 發射點：照片正中間 */
+}
+
+.knife {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20vw;
+  /* 刀子的基本大小 */
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.revealed .knife {
+  animation: knifeFly 0.8s ease-in forwards;
+  animation-delay: calc(var(--motto-start) + var(--d));
+  /* 跟格言同時出發 */
+}
+
+@keyframes knifeFly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--rot)) scale(0.2) scaleX(var(--flip));
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1.5) scaleX(var(--flip));
+  }
+}
+
+/* ========== 嘉賓頁懸浮切換鈕 ========== */
+html {
+  scroll-behavior: smooth;
+  /* 點了之後是滑過去，不是瞬間跳 */
+}
+
+.person {
+  scroll-margin-top: 0;
+  /* 跳過去時剛好對齊畫面頂端 */
+}
+
+.group-switch {
+  --sq: 80px;
+  /* 正方形邊長 */
+  --lh: 25px;
+  /* 文字長條的高度 */
+  --gap: 12px;
+  /* 上下兩格的間距 */
+  position: fixed;
+  top: 140px;
+  left: 24px;
+  z-index: 9;
+  width: 160px;
+  height: calc(var(--sq) + var(--gap) + var(--lh));
+  /* 總高度固定 */
+}
+
+.slot {
+  position: absolute;
+  left: 0;
+  display: block;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 3px solid #FF38EA;
+  background: #FF38EA;
+  transition: width 0.45s ease, height 0.45s ease, transform 0.2s;
+}
+
+.slot-top {
+  top: 0;
+  /* 貼住最上緣 → 以左上角變形 */
+  --label-w: 90px;
+  /* contestants 文字長條的寬度 */
+  transform-origin: bottom left;
+  /* 放大時固定左下角 */
+}
+
+.slot-bottom {
+  bottom: 0;
+  /* 貼住最下緣 → 以左下角變形 */
+  --label-w: 55px;
+  /* contestants 文字長條的寬度 */
+  transform-origin: top left;
+  /* 放大時固定左上角 */
+}
+
+.slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+
+.slot .tag {
+  position: absolute;
+  left: 0px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: "PixelFont", monospace;
+  color: #000;
+  transition: opacity 0.3s;
+}
+
+.slot:hover {
+  transform: scale(1.1);
+}
+
+/* ---- 評審區（預設）：上面是字、下面是圖 ---- */
+.slot-top {
+  width: var(--label-w);
+  height: var(--lh);
+  pointer-events: none;
+  /* 文字狀態不能點 */
+}
+
+.slot-top img {
+  opacity: 0;
+}
+
+.slot-bottom {
+  width: var(--sq);
+  height: var(--sq);
+}
+
+.slot-bottom .tag {
+  opacity: 0;
+}
+
+/* ---- 參賽者區：上面是圖、下面是字 ---- */
+.is-judges .slot-top {
+  width: var(--sq);
+  height: var(--sq);
+  pointer-events: auto;
+}
+
+.is-judges .slot-top img {
+  opacity: 1;
+}
+
+.is-judges .slot-top .tag {
+  opacity: 0;
+}
+
+.is-judges .slot-bottom {
+  width: var(--label-w);
+  height: var(--lh);
+  pointer-events: none;
+}
+
+.is-judges .slot-bottom img {
+  opacity: 0;
+}
+
+.is-judges .slot-bottom .tag {
+  opacity: 1;
+}
+
+/* 自動西複 */
+html:has(.people-group),
+html:has(.rules-page) {
+  scroll-snap-type: y proximity;
+}
+
+.person,
+.rules-screen {
+  scroll-snap-align: start;
+}
+
+/* ========== 敬請期待（過場頁） ========== */
+.interlude > * {
+  position: absolute;
+  margin: 0;
+}
+
+.interlude .num   { left: 15%; top: 28%; }
+
+.soon-title {
+  left: 23%;
+  top: 42%;
+  font-size: 6.5vw;
+  font-weight: normal;
+  transition-delay: 0.2s;
+}
+
+.soon-en {
+  left: 35%;
+  top: 60%;
+  font-family: "PixelFont", monospace;
+  font-size: 3.2vw;
+  transition-delay: 0.4s;
+}
+
+/* 樹枝區：標籤和線都以這張圖為基準 */
+.branch-wrap {
+  --step: 0.6s;              /* 每一組之間隔多久 */
+  right: 0;
+  top: 15%;
+  width: 40vw;
+  transition-delay: 0.3s;
+}
+
+.branch {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+
+.branch-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bl {
+  stroke: #111CFF;
+  stroke-width: 0.3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.bl-red { stroke: red; }
+
+.branch-tag {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  white-space: nowrap;
+  color: #111CFF;
+  font-size: 1.3vw;
+}
+.tag-red { color: red; }
+
+.smile {
+  position: absolute;
+  left: 12%;
+  top: 80%;
+  width: 10%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: red;
+  font-family: "PixelFont", monospace;
+  font-size: 1.8vw;
+  scale: 0;
+}
+
+/* ---- 動畫：樹枝出現後才開始 ---- */
+.branch-wrap.visible .bl {
+  animation: drawLine 0.35s ease-out calc(1s + var(--n) * var(--step)) forwards;
+}
+
+.branch-wrap.visible .branch-tag .char {
+  animation: typeIn 0.01s steps(1) backwards;
+  animation-delay: calc(1.3s + var(--n) * var(--step) + var(--i) * 0.05s);
+}
+
+.branch-wrap.visible .smile {
+  animation: smilePop 0.4s ease-out calc(1.5s + 4 * var(--step)) both;
+}
+
+@keyframes smilePop {
+  0%   { scale: 0; }
+  70%  { scale: 1.2; }
+  100% { scale: 1; }
+}
+
+/* ========== 報名頁 ========== */
+.signup-page {
+  max-width: none;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 13vh 0 6vh;
+  --split-up: 20vh;
+  /* 上半往上分開多遠 */
+  --split-down: 28vh;
+  /* 下半往下分開多遠 */
+    --steamer-y: 35%;
+  /* 蒸籠接縫在畫面的高度，50% 是正中間，數字越小越上面 */
+  --seam: 11vw;
+  --split-start: 0.4s;
+  /* 蒸籠開始分開 */
+  --split-dur: 0.6s;
+  /* 分開到一半花多久 */
+  --bloom-start: 0.7s;
+  /* 櫻花開始冒出 */
+  --bloom-dur: 0.8s;
+  /* 櫻花飛到定位、放大花多久 */
+  --hold: 1.5s;
+  /* 櫻花在最大時停留多久 */
+  --spin-time: 4s;
+  /* 櫻花轉一圈要幾秒 */
+  --away-dur: 0.7s;
+  /* 蒸籠飛出畫面花多久 */
+  /* 交換的時間點：自動算出來，不用改 */
+  --swap: calc(var(--bloom-start) + var(--bloom-dur) + var(--hold));
+  background: url("image/sky_bg.jpg") center / cover;
+
+  --shrink-dur: 0.4s;     /* 長方形縮小 */
+  --return-start: 0.6s;   /* 櫻花飛回蒸籠 */
+  --return-dur: 0.6s;
+  --close-start: 0.9s;    /* 蒸籠飛回來 */
+  --close-dur: 0.7s;
+  --success-start: calc(var(--close-start) + var(--close-dur));   /* 自動算：蒸籠闔上後出現文字 */
+
+  --wing-start: calc(var(--success-start) + 0.6s);   /* 翅膀展開 */
+  --wing-dur: 0.5s;
+  --flap-time: 0.25s;                                 /* 拍一下的時間，越小拍越快 */
+  --fly-start: calc(var(--wing-start) + 1s);          /* 開始飛走 */
+  --fly-dur: 2s;
+  --hands-start: calc(var(--fly-start) + 1.2s);   /* 蒸籠飛走後，雙手升上來 */
+}
+
+.signup-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.signup-poster,
+.signup-panel {
+  position: relative;
+  aspect-ratio: 5 / 7;
+}
+
+/* ---- 左：報名須知 ---- */
+.signup-poster {
+  background: url("image/signup/sign_note.svg") center / 100% 100% no-repeat;
+}
+
+.rules {
+  position: absolute;
+  top: 25%;
+  /* 從標題下面開始 */
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: space-around;
+}
+
+.rule {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1vw;
+}
+
+.rule img {
+  width: 5vw;
+  max-width: 70px;
+}
+
+.rule p {
+  writing-mode: vertical-rl;
+  /* 直書 */
+  margin: 0;
+  color: #111CFF;
+  font-size: min(1.8vw, 26px);
+  letter-spacing: 0.1em;
+}
+
+/* ---- 右：表單 ---- */
+.signup-panel {
+  box-sizing: border-box;
+  padding: 6% 2.5%;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #F99FD2 9%, #FEFDE8 100%);
+}
+
+.signup-form {
+  position: relative;
+  z-index: 1;
+  /* 表單在鵝和蓮花上面 */
+}
+
+.signup-form label {
+  display: block;
+  margin-bottom: 7%;
+  font-size: min(1.5vw, 20px);
+}
+
+.signup-form input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 2%;
+  padding: 0.5em;
+  border: 2px solid #ff38ea;
+  background: transparent;
+  font-size: inherit;
+}
+
+/* ---- 鵝和蓮花 ---- */
+.signup-lotus {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 60%;
+  pointer-events: none;
+}
+
+.signup-goose {
+  position: absolute;
+  left: -5%;
+  bottom: 4%;
+  width: 65%;
+  cursor: pointer;
+}
+
+/* ---- 失敗時的對話框 ---- */
+.talk-bubble {
+  position: absolute;
+  left: 4%;
+  bottom: 28%;
+  z-index: 2;
+  width: 34%;
+  aspect-ratio: 1.6;
+  color: #e0007a;
+  font-size: min(1.5vw, 20px);
+  cursor: pointer;
+  border: none;
+  background: url("image/signup/bubble.svg") center / 100% 100% no-repeat;
+}
+
+.talk-bubble.is-failed {
+  color: red;
+}
+
+/*按鈕*/
+.talk-bubble,
+.signup-goose {
+  transition: scale 0.15s ease;
+}
+
+.signup-goose {
+  transform-origin: bottom center;
+  /* 鵝以腳下為基準放大，不會浮起來 */
+}
+
+/* 滑鼠移上去：稍微放大 */
+.talk-bubble:not(:disabled):hover,
+.signup-goose:hover {
+  scale: 1.06;
+}
+
+/* 按下去的瞬間：變回原本大小 */
+.talk-bubble:not(:disabled):active,
+.signup-goose:active {
+  scale: 1;
+}
+
+/*關掉背景填入*/
+.signup-form input:-webkit-autofill,
+.signup-form input:-webkit-autofill:hover,
+.signup-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #333;
+  /* 字的顏色 */
+  transition: background-color 9999s ease-in-out 0s;
+  /* 讓變色慢到看不出來 */
+}
+
+/* ---------- 報名頁：進場動畫 ---------- */
+.signup-cell {
+  position: relative;
+}
+
+/* 櫻花：放在長方形正中心，平常看不到 */
+.blossom {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -6vw;
+  margin-left: -6vw;
+  width: 12vw;
+  height: 12vw;
+  object-fit: contain;
+  /* 圖片在這個正方形裡完整顯示、不變形 */
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* 蒸籠：固定在畫面正中央，平常看不到 */
+.steamer {
+  position: fixed;
+  left: 50%;
+  width: 29vw;
+  max-width: none;
+  transform: translateX(-50%);
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.steamer-top {
+  bottom: calc(100% - var(--steamer-y) - var(--seam, 0px));
+  z-index: 52;
+  --dir: -1;/* 往上 */
+  --dist: calc(-1 * var(--split-up));    /* 往上是負數 */
+}
+
+.steamer-bottom {
+  top: var(--steamer-y);
+  z-index: 50;
+  --dir: 1;/* 往下 */
+  --dist: var(--split-down);
+}
+
+.is-opening .steamer {
+  animation:
+    steamerSplit var(--split-dur) ease-out var(--split-start) both,
+    steamerAway var(--away-dur) ease-in var(--swap) forwards;
+}
+
+/* ===== 等待點擊（第一次進來） ===== */
+.is-waiting .steamer {
+  visibility: visible;
+}
+
+/* 兩張長方形先藏起來 */
+.is-waiting .signup-poster,
+.is-waiting .signup-panel {
+  scale: 0;
+  opacity: 0;
+}
+
+/* 提示按鈕：一個以畫面中心為準的正方形區域，跟蒸籠一樣寬 */
+.open-hint {
+  position: fixed;
+  left: 50%;
+  top: calc((var(--steamer-y) + var(--seam, 0px)) - 3vw);
+  width: 29vw;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  visibility: hidden;
+  pointer-events: none;
+  /* 整塊區域都不能點 */
+  z-index: 53;
+}
+
+.is-waiting .open-hint,
+.is-opening .open-hint {
+  visibility: visible;
+}
+
+/* 只有粉紅框可以點 */
+.hint-box {
+  position: absolute;
+  left: 33%;
+  top: 10%;
+  width: 35%;
+  height: 29%;
+  box-sizing: border-box;
+  padding: 0;
+  border: 3px solid #ff38ea;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: scale 0.15s;
+}
+
+.hint-box:hover {
+  scale: 1.05;
+}
+
+/* 連線 */
+.hint-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hint-line line {
+  stroke: #ff38ea;
+  stroke-width: 0.6;
+}
+
+/* 文字 */
+.hint-text {
+  position: absolute;
+  left: -44%;
+  top: 95%;
+  white-space: nowrap;
+  color: #ff38ea;
+  font-size: 2.6vw;
+}
+
+/* 點下去後：提示原地淡出 */
+.is-opening .open-hint {
+  animation: hintFade 0.3s forwards;
+  pointer-events: none;
+}
+
+@keyframes hintFade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ===== 播放進場時 ===== */
+.is-opening .steamer {
+  visibility: visible;
+}
+
+@keyframes steamerSplit {
+  from { translate: 0 0; }
+  to   { translate: 0 var(--dist); }
+}
+
+@keyframes steamerAway {
+  from { translate: 0 var(--dist); }
+  to   { translate: 0 calc(var(--dir) * 110vh); }
+}
+
+/* 櫻花：從蒸籠中心冒出 → 飛到長方形中心 → 停一下 → 放大淡出 */
+.is-opening .blossom {
+  animation:
+    blossomIn var(--bloom-dur) ease-out var(--bloom-start) both,
+    blossomSpin var(--spin-time) linear var(--bloom-start) infinite,
+    blossomFade 0.4s ease-in var(--swap) forwards;
+}
+
+/* 從蒸籠中心飛到定位、放大 */
+@keyframes blossomIn {
+  from {
+    translate: var(--from-x) var(--from-y);
+    scale: 0;
+    opacity: 1;
+  }
+
+  to {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+/* 一直慢慢旋轉 */
+@keyframes blossomSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* 交換時：放大淡出 */
+@keyframes blossomFade {
+  from {
+    scale: 1;
+    opacity: 1;
+  }
+
+  to {
+    scale: 1.3;
+    opacity: 0;
+  }
+}
+
+/* 兩張長方形：從中心放大出現 */
+.is-opening .signup-poster,
+.is-opening .signup-panel {
+  animation: panelGrow 0.5s cubic-bezier(.3, 1.4, .5, 1) var(--swap) both;
+}
+
+@keyframes panelGrow {
+  from {
+    scale: 0;
+    opacity: 0;
+  }
+
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+/* ===== 報名成功 ===== */
+
+/* 長方形縮小消失 */
+.is-success .signup-poster,
+.is-success .signup-panel {
+  animation: panelShrink var(--shrink-dur) ease-in both;
+}
+
+@keyframes panelShrink {
+  from { scale: 1; opacity: 1; }
+  to   { scale: 0; opacity: 0; }
+}
+
+/* 櫻花：原地冒出 → 旋轉 → 飛回蒸籠中心縮小 */
+.is-success .blossom {
+  animation:
+    blossomBack 0.4s ease-out 0.15s both,
+    blossomSpin var(--spin-time) linear infinite,
+    blossomHome var(--return-dur) ease-in var(--return-start) forwards;
+}
+
+@keyframes blossomBack {
+  from { scale: 0; opacity: 0; }
+  to   { scale: 1; opacity: 1; }
+}
+
+@keyframes blossomHome {
+  from { translate: 0 0; scale: 1; opacity: 1; }
+  to   { translate: var(--from-x) var(--from-y); scale: 0; opacity: 1; }
+}
+
+/* 蒸籠：從畫面外飛回來闔上 */
+.is-success .steamer {
+  visibility: visible;
+  animation:
+    steamerClose var(--close-dur) ease-out var(--close-start) both,
+    flyAway var(--fly-dur) ease-in var(--fly-start) forwards;
+}
+
+@keyframes steamerClose {
+  from { translate: 0 calc(var(--dir) * 110vh); }
+  to   { translate: 0 0; }
+}
+
+/* 「報名成功」文字 */
+.success-text {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin: 0 auto;            /* 左右置中 */
+  top: calc(var(--steamer-y) + 7vw);  /* 蒸籠接縫的高度 */
+  width: 40vw;               /* 圖片大小 */
+  height: 15vw;
+  margin-top: -7.5vw;        /* height 的負一半，讓圖片中心在蒸籠接縫上 */
+  object-fit: contain;
+  max-width: none;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 54;
+}
+
+.is-success .success-text {
+  visibility: visible;
+  animation: successPop 0.6s ease-out var(--success-start) both;
+}
+
+@keyframes successPop {
+  0%   { scale: 0;    opacity: 0; }
+  70%  { scale: 1.15; opacity: 1; }
+  100% { scale: 1;    opacity: 1; }
+}
+
+/* ===== 翅膀 ===== */
+.wing {
+  position: fixed;
+  top: calc(var(--steamer-y) - 9vw);   /* 翅膀的高度位置 */
+  width: 20vw;
+  z-index: 49;                          /* 在蒸籠後面 */
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.wing img {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+
+/* 左翅膀：根部在右邊，藏在蒸籠後面一點 */
+.wing-left {
+  right: calc(50% + 9vw);
+  transform-origin: right center;
+  --flap-dir: 1;
+}
+
+/* 右翅膀：根部在左邊，圖片翻轉 */
+.wing-right {
+  left: calc(50% + 9vw);
+  transform-origin: left center;
+  --flap-dir: -1;
+}
+.wing-right img {
+  transform: scaleX(-1);
+}
+
+.is-success .wing {
+  visibility: visible;
+  animation:
+    wingOpen var(--wing-dur) ease-out var(--wing-start) both,
+    wingFlap var(--flap-time) ease-in-out calc(var(--wing-start) + var(--wing-dur)) infinite alternate,
+    flyAway var(--fly-dur) ease-in var(--fly-start) forwards;
+}
+
+/* 從根部展開 */
+@keyframes wingOpen {
+  from { scale: 0; }
+  to   { scale: 1; }
+}
+
+/* 上下拍動：左右兩片方向相反 */
+@keyframes wingFlap {
+  from { rotate: calc(var(--flap-dir) * -10deg); }
+  to   { rotate: calc(var(--flap-dir) * 25deg); }
+}
+
+/* 搖搖晃晃地飛向左上 */
+@keyframes flyAway {
+  0%   { translate: 0 0; }
+  20%  { translate: -6vw -6vh; }
+  40%  { translate: -4vw -20vh; }
+  60%  { translate: -16vw -34vh; }
+  80%  { translate: -14vw -55vh; }
+  100% { translate: -40vw -120vh; }
+}
+
+/* ===== 成功後：雙手捧著按鈕 ===== */
+.success-hands {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  width: 22vw;
+  margin-left: -11vw;          /* width 的負一半，左右置中 */
+  z-index: 55;
+  visibility: hidden;
+}
+
+.is-success .success-hands {
+  visibility: visible;
+  animation: handsRise 0.9s cubic-bezier(.2, .8, .3, 1) var(--hands-start) both;
+}
+
+@keyframes handsRise {
+  from { translate: 0 100%; }   /* 從畫面下方外面 */
+  to   { translate: 0 0; }
+}
+
+.hands-img {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+
+/* 手心裡的橢圓按鈕 */
+.hands-btn {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 65%;
+  margin-left: -32.5%;          /* width 的負一半 */
+  aspect-ratio: 2.2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(#ffffff 0%, #00F1A8 100%);
+  color: #111CFF;
+  font-size: 2.2vw;
+  text-decoration: none;
+  transition: scale 0.15s;
+}
+
+.hands-btn:hover  { scale: 1.06; }
+.hands-btn:active { scale: 1; }
+
+/* ========== 大賽資訊頁 ========== */
+.rules-page {
+  background: url("image/rule_bg.jpg") center / cover fixed;   /* 背景固定不動 */
+}
+
+.rules-screen {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  scroll-margin-top: 0;
+}
+
+/* ---- 第一頁：宣言 ---- */
+.manifesto {
+  --type-speed: 0.07s;      /* 每個字之間隔多久 */
+  position: absolute;
+  left: 3%;
+  top: 10%;
+  color: #fff;
+  font-size: 3.8vw;
+  line-height: 1.38;
+}
+
+.manifesto p {
+  margin: 0;
+}
+
+.manifesto .char {
+  background: #111CFF;      /* 每個字自己帶藍底 */
+}
+
+.manifesto .pink {
+  color: #ff38ea;
+}
+
+/* 打字機：每個字依序出現，藍底跟著一起出現 */
+.manifesto.visible .char {
+  animation: typeIn 0.01s steps(1) backwards;
+  animation-delay: calc(0.5s + var(--i) * var(--type-speed));
+}
+
+/* ---- 手：從右下浮上來 ---- */
+.rules-hand {
+  position: absolute;
+  right: 0;
+  bottom: 3%;
+  width: 45vw;
+  max-width: none;
+  translate: 15vw 40vh;     /* 一開始在右下方畫面外 */
+  opacity: 0;
+  transition: translate 1.2s cubic-bezier(.2, .8, .3, 1), opacity 1s;
+}
+
+.manifesto.visible ~ .rules-hand {
+  translate: 0 0;
+  opacity: 1;
+}
+
+/* ---- 燒賣：手到定位後浮現，然後開始飄 ---- */
+.rules-siumai {
+  position: absolute;
+  right: 23vw;
+  bottom: 30%;
+  width: 18vw;
+  max-width: none;
+  opacity: 0;
+}
+
+.manifesto.visible ~ .rules-siumai {
+  animation:
+    siumaiAppear 0.6s ease-out 1.3s both,
+    siumaiFloat 3s ease-in-out 1.9s infinite;
+}
+
+@keyframes siumaiAppear {
+  from { opacity: 0; scale: 0.6; }
+  to   { opacity: 1; scale: 1; }
+}
+
+@keyframes siumaiFloat {
+  50% { translate: 0 -2vh; }
+}
+
+/* ---- 第二頁：規則 ---- */
+.rule-board {
+  --start: 0.6s;      /* 第一條規則開始的時間 */
+  --step: 0.45s;      /* 每條規則之間隔多久 */
+  position: absolute;
+  inset: 0;
+}
+
+/* 物件 */
+.rule-obj {
+  position: absolute;
+  max-width: none;
+  opacity: 0;
+  transition: transform 0.2s;
+}
+
+.rule-board.visible .rule-obj {
+  animation: objPop 0.5s cubic-bezier(.3, 1.5, .5, 1) calc(var(--start) + var(--n) * var(--step)) both;
+}
+
+/* 佛像：出現後輕輕上下浮動 */
+.rule-board.visible .buddha {
+  animation:
+    objPop 0.5s cubic-bezier(.3, 1.5, .5, 1) calc(var(--start) + var(--n) * var(--step)) both,
+    buddhaFloat 4s ease-in-out calc(var(--start) + var(--n) * var(--step) + 0.5s) infinite;
+}
+
+.rule-obj:hover {
+  transform: scale(1.08);     /* 滑鼠移上去稍微放大 */
+}
+
+@keyframes objPop {
+  from { opacity: 0; scale: 0.5; }
+  to   { opacity: 1; scale: 1; }
+}
+
+@keyframes buddhaFloat {
+  50% { translate: 0 -1.5vh; }
+}
+
+/* 連線 */
+.rule-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.rule-lines line {
+  stroke: #111CFF;
+  stroke-width: 0.12;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.rule-board.visible .rule-lines line {
+  animation: drawLine 0.3s ease-out calc(var(--start) + var(--n) * var(--step) + 0.3s) forwards;
+}
+
+/* 文字 */
+.rule-text {
+  position: absolute;
+  margin: 0;
+  color: #111CFF;
+  font-size: 1.5vw;
+  line-height: 1.3;
+  white-space: nowrap;
+  padding-left: 2em;      /* 第二行之後縮排 */
+  text-indent: -1.8em;      /* 第一行往回拉，(01) 這些編號就會凸出去 */
+}
+
+.rule-board.visible .rule-text {
+  animation: textIn 0.5s ease-out calc(var(--start) + var(--n) * var(--step) + 0.5s) both;
+}
+
+@keyframes textIn {
+  from { opacity: 0; translate: 0 0.6em; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* ========== 頁尾 ========== */
+.site-footer {
+  display: flex;
+  justify-content: space-between;   /* 左右兩欄推到兩邊 */
+  align-items: center;
+  gap: 30px;
+  padding: 30px 5%;
+  background: #1414ff;
+  color: #fff;
+  font-size: 14px;
+}
+
+.footer-logo {
+  width: 140px;
+  max-width: none;
+  flex-shrink: 0;                   /* 視窗變窄時 Logo 不要被擠小 */
+}
+
+.footer-info {
+  text-align: right;
+}
+
+.footer-title {
+  margin: 0 0 10px;
+  font-family: "MyFont", monospace;
+  font-size: 18px;
+}
+
+.footer-contact {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  justify-content: flex-end;        /* 聯絡資訊靠右 */
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+
+.footer-contact a {
+  color: #ff9ff3;
+}
+
+.footer-copy {
+  margin: 0;
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+/* ========== 窄螢幕（寬度 1000px 以下） ========== */
+@media (max-width: 1000px) {
+  .sakura {
+    width: 60%;
+    /* 櫻花放大一點，比例才不會太空 */
+  }
+
+  .sakura-left {
+    bottom: auto;
+    /* 取消原本貼底的設定 */
+    top: 0;
+    /* 改成從上方算位置 */
+  }
+
+  .hero-title {
+    width: 75%;
+    /* 標題也放大一點 */
+  }
+}

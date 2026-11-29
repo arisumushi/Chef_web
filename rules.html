@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- 網址 -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef, you're in my way!</title>
+    <link rel="preload" href="font/SweiSpringSugarCJKjp-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="font/Cubic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header class="site-nav show">
+        <nav>
+            <a href="index.html" class="nav-btn">賽事簡介</a>
+            <a href="rules.html" class="nav-btn active">大賽資訊</a>
+            <div class="dropdown">
+                <a href="judges.html" class="nav-btn">嘉賓介紹</a>
+                <div class="submenu">
+                    <a href="judges.html#conts">參賽者</a>
+                    <a href="judges.html#judges">評審</a>
+                </div>
+            </div>
+
+            <a href="signup.html" class="nav-btn">即刻報名</a>
+        </nav>
+    </header>
+
+    <div class="rules-page">
+
+        <!-- 第一頁 -->
+        <section class="rules-screen">
+            <div class="manifesto reveal">
+                <p>本屆廚神擋道之燒賣Soul-Mate</p>
+                <p>為貫徹主題</p>
+                <p>每位參賽者都擁有最獨特的<span class="pink">Soul</span></p>
+                <p>是獨一無二的存在</p>
+                <p>因此本屆<span class="pink">無評審</span></p>
+                <p>只有特邀嘉賓</p>
+                <p>比賽以<span class="pink">互評</span>的機制進行</p>
+                <p>詳細規則如下...</p>
+            </div>
+            <img src="image/rule/hand1.png" alt="" class="rules-hand">
+            <img src="image/rule/sm1.png" alt="" class="rules-siumai">
+        </section>
+
+        <!-- 第二頁-->
+<section class="rules-screen" id="rules">
+  <div class="rule-board reveal">
+
+    <!-- 物件：--n 是出場順序，佛像 -1 最先出現 -->
+    <img src="image/rule/buddha.png"     alt="" class="rule-obj buddha" style="--n: 11; left: 42%;   top: 30%; width: 11%;">
+    <img src="image/rule/swan.png"       alt="" class="rule-obj" style="--n: -1; left: 4.4%;  top: 9%;  width: 16.5%;">
+    <img src="image/rule/hat.png"        alt="" class="rule-obj" style="--n: 1; left: 31%;   top: 14%; width: 16.5%;">
+    <img src="image/rule/steamer_d.png"  alt="" class="rule-obj" style="--n: 5; left: 3.6%;  top: 53%; width: 17%;">
+    <img src="image/rule/steamer.png"    alt="" class="rule-obj" style="--n: 3; left: 4.8%;  top: 41%; width: 17%;">
+    <img src="image/rule/lotus.png"      alt="" class="rule-obj" style="--n: 7; left: 30%;   top: 74%; width: 15%;">
+    <img src="image/rule/sakura.png"     alt="" class="rule-obj" style="--n: 9; left: 78.4%; top: 68%; width: 14%;">
+    <img src="image/rule/sm2.png"     alt="" class="rule-obj" style="--n: 15; left: 57.7%; top: 31%; width: 9.5%;">
+    <img src="image/rule/hand2.png" alt="" class="rule-obj" style="--n: 13; left: 72.7%; top: 18%; width: 28.5%;">
+
+    <!-- 連線：座標 0～100 對應整個畫面的寬高 -->
+    <svg class="rule-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <line style="--n: 0;" x1="10.8" y1="11.5"  x2="12.4" y2="7.2" pathLength="1" />
+      <line style="--n: 1;" x1="40"   y1="9.2"  x2="42.2" y2="17.9" pathLength="1" />
+      <line style="--n: 2;" x1="38" y1="30.4" x2="34" y2="34.4" pathLength="1" />
+      <line style="--n: 3;" x1="18.2" y1="39.9" x2="15.8" y2="46.1" pathLength="1" />
+      <line style="--n: 4;" x1="20.5" y1="55.6" x2="25.6" y2="63.8" pathLength="1" />
+      <line style="--n: 5;" x1="22.5" y1="69.4" x2="17.5" y2="71.3" pathLength="1" />
+      <line style="--n: 6;" x1="10.1"  y1="79.5" x2="8.1" y2="85" pathLength="1" />
+      <line style="--n: 7;" x1="26.4" y1="85.1" x2="31.3" y2="81.2" pathLength="1" />
+      <line style="--n: 8;" x1="43.4" y1="83.6" x2="46.4" y2="87.2" pathLength="1" />
+      <line style="--n: 9;" x1="74.8" y1="91.5" x2="80" y2="86"   pathLength="1" />
+      <line style="--n: 10;" x1="79.4" y1="73.1" x2="76.7" y2="68.2" pathLength="1" />
+      <line style="--n: 11;" x1="58.2" y1="61"   x2="52.5" y2="56.8" pathLength="1" />
+      <line style="--n: 12;" x1="50.3" y1="30" x2="52.5" y2="21.7"   pathLength="1" />
+      <line style="--n: 13;" x1="78.1" y1="18.7" x2="80.4" y2="22.9" pathLength="1" />
+      <line style="--n: 14;" x1="88.7" y1="36.2" x2="88" y2="40.8" pathLength="1" />
+      <line style="--n: 15;" x1="69"   y1="41.7" x2="66.3" y2="38.4" pathLength="1" />
+    </svg>
+
+    <!-- 規則文字 -->
+    <p class="rule-text" style="--n: 0; left: 13%;   top: 4%;">(01)比賽時間為 2027/02/07 下午03:00 (暫定)</p>
+    <p class="rule-text" style="--n: 2; left: 11.4%; top: 34.8%;">(02)比賽地點為 阿芬師的老爸家 舉行</p>
+    <p class="rule-text" style="--n: 4; left: 22.9%; top: 64.9%;">(03)每位參賽者需自行準備比賽使用的食材及器具，<br>主辦方有提供蒸籠、電鍋等用具</p>
+    <p class="rule-text" style="--n: 6; left: 3.2%;  top: 86.4%;">(04)比賽分兩組進行，A組進行比賽時<br>B組則進行專訪，反之亦然</p>
+    <p class="rule-text" style="--n: 8; left: 42.9%; top: 88.4%;">(05)每組比賽 45 分鐘<br>需完成所有參賽者與特邀嘉賓數量的燒賣</p>
+    <p class="rule-text" style="--n: 10; left: 58.9%; top: 60.6%;">(06)要製作的燒賣從各參賽者所代表之燒賣中抽選<br>需完成所有參賽者與特邀嘉賓數量的燒賣</p>
+    <p class="rule-text" style="--n: 12; left: 50.3%; top: 14.1%;">(07)時間結束後每人分別介紹燒賣特色、口味<br>並讓所有人員進行試吃</p>
+    <p class="rule-text" style="--n: 14; left: 69.2%; top: 41.7%;">(08)每人將會拿到一張燒賣評比表，<br>比賽後主辦將收回表並選出此次<br>廚神擋道之燒賣 Soul-Mate 冠軍</p>
+
+  </div>
+</section>
+
+    </div>
+
+</body>
+
+</html>

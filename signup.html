@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- 網址 -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef, you're in my way!</title>
+    <link rel="preload" href="font/SweiSpringSugarCJKjp-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="font/Cubic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header class="site-nav show">
+        <nav>
+            <a href="index.html" class="nav-btn">賽事簡介</a>
+            <a href="rules.html" class="nav-btn ">大賽資訊</a>
+            <div class="dropdown">
+                <a href="judges.html" class="nav-btn">嘉賓介紹</a>
+                <div class="submenu">
+                    <a href="judges.html#conts">參賽者</a>
+                    <a href="judges.html#judges">評審</a>
+                </div>
+            </div>
+
+            <a href="signup.html" class="nav-btn active">即刻報名</a>
+        </nav>
+    </header>
+
+    <main class="signup-page">
+        <script>
+            try {
+                if (sessionStorage.getItem("signupOpening") !== "done") {
+                    document.currentScript.parentElement.classList.add("is-waiting");
+                }
+            } catch { }
+        </script>
+        <div class="signup-layout">
+            <div class="signup-cell">
+                <!-- 左：報名須知 -->
+                <div class="signup-poster">
+                    <div class="rules">
+                        <div class="rule"><img src="image/signup/sign_star.svg" alt="">
+                            <p>一人限報名一次</p>
+                        </div>
+                        <div class="rule"><img src="image/signup/sign_star.svg" alt="">
+                            <p>請提供主辦一張個人照片</p>
+                        </div>
+                        <div class="rule"><img src="image/signup/sign_star.svg" alt="">
+                            <p>名字可以隨意取</p>
+                        </div>
+                        <div class="rule"><img src="image/signup/sign_star.svg" alt="">
+                            <p>報名評審者請在姓名備註</p>
+                        </div>
+                    </div>
+                </div>
+                <img src="image/sakura/sakura_001.png" alt="" class="blossom">
+            </div>
+
+            <!-- 右：表單 -->
+            <div class="signup-cell">
+                <div class="signup-panel">
+                    <form id="signup-form" class="signup-form" autocomplete="off">
+                        <label>參賽者姓名(Name)
+                            <input type="text" name="entry.455688572" required>
+                        </label>
+                        <label>最喜歡的燒賣(Fav Siu Mai)
+                            <input type="text" name="entry.401779548" required>
+                        </label>
+                        <label>一句人生格言(Motto)
+                            <input type="text" name="entry.100477269" required>
+                        </label>
+                    </form>
+
+                    <img src="image/lotus/lotus_001.png" alt="" class="signup-lotus">
+                    <img src="image/other/goose.png" alt="重新報名" class="signup-goose">
+                    <button type="submit" form="signup-form" class="talk-bubble">點我<br>送出報名！</button>
+                </div>
+                <img src="image/sakura/sakura_001.png" alt="" class="blossom">
+            </div>
+
+            <!-- 蒸籠 -->
+            <img src="image/signup/sign_up.png" alt="" class="steamer steamer-top">
+            <img src="image/signup/sign_down.png" alt="" class="steamer steamer-bottom">
+
+            <div class="wing wing-left"><img src="image/other/wings.png" alt=""></div>
+            <div class="wing wing-right"><img src="image/other/wings.png" alt=""></div>
+
+            <div class="open-hint">
+                <button type="button" class="hint-box" aria-label="打開蒸籠"></button>
+                <svg class="hint-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <line x1="32" y1="30" x2="-18" y2="92" />
+                </svg>
+                <span class="hint-text">點擊打開</span>
+            </div>
+
+            <img src="image/signup/success.svg" alt="報名成功" class="success-text">
+
+            <div class="success-hands">
+                <img src="image/signup/hands.png" alt="" class="hands-img">
+                <a href="rules.html#rules" class="hands-btn">點我</a>
+            </div>
+
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- 網址 -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef, you're in my way!</title>
+    <link rel="preload" href="font/SweiSpringSugarCJKjp-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="font/Cubic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header class="site-nav show">
+        <nav>
+            <a href="index.html" class="nav-btn">賽事簡介</a>
+            <a href="rules.html" class="nav-btn">大賽資訊</a>
+            <div class="dropdown">
+                <a href="judges.html" class="nav-btn active">嘉賓介紹</a>
+                <div class="submenu">
+                    <a href="judges.html#conts">參賽者</a>
+                    <a href="judges.html#judges">評審</a>
+                </div>
+            </div>
+
+            <a href="signup.html" class="nav-btn">即刻報名</a>
+        </nav>
+    </header>
+
+    <!--懸浮按鈕-->
+    <div class="group-switch">
+        <a href="#conts" class="slot slot-top">
+            <img src="image/judge_lotus.png" alt="前往參賽者">
+            <span class="tag">contestants</span>
+        </a>
+
+        <a href="#judges" class="slot slot-bottom">
+            <img src="image/cont_sakura.png" alt="前往評審">
+            <span class="tag">judges</span>
+        </a>
+    </div>
+
+    <div class="people-group">
+
+        <!-- 參賽者 :revealed -->
+        <section class="person cont " id="conts">
+
+            <!-- 照片區：照片、燒賣、連線、放大鏡都在這一層，之後放大時會一起放大 -->
+            <div class="photo-wrap reveal">
+                <img src="image/cont/cont_comb_001.png" alt="參賽者 陳酥魚" class="person-photo photo-main">
+                <img src="image/cont/cont_comb_001.png" alt="" class="person-photo photo-ghost">
+
+                <img src="image/cont/sm_001.png" alt="" class="face before-only" style="--x: 60%; --y: 27%; --w: 52%;">
+
+                <svg class="zoom-line after-only" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <line x1="35" y1="70" x2="99" y2="88" pathLength="1" />
+                </svg>
+
+                <!-- x2==--x，orugin-y方框高度百分之幾-->
+                <div class="detail after-only" style="--x: 99%; --y: 70%; --w: 40%; --origin-y: 25%;">
+                    <img src="image/cont/detail_001.png" alt="">
+                </div>
+
+                <!-- 刀 -->
+                <div class="knives">
+                    <img src="image/knife.png" alt="" class="knife"
+                        style="--dx: -50vw; --dy: -45vh; --rot: 40deg;  --flip: 1;  --d: 0s;">
+                    <img src="image/knife.png" alt="" class="knife"
+                        style="--dx: -60vw; --dy: 0vh;   --rot: 0deg;   --flip: 1;  --d: 0.05s;">
+                    <img src="image/knife.png" alt="" class="knife"
+                        style="--dx: 0vw; --dy: 45vh;  --rot: -40deg; --flip: 1;  --d: 0.1s;">
+                    <img src="image/knife.png" alt="" class="knife"
+                        style="--dx: 50vw;  --dy: -45vh; --rot: -40deg; --flip: -1; --d: 0.03s;">
+                    <img src="image/knife.png" alt="" class="knife"
+                        style="--dx: 60vw;  --dy: 0vh;  --rot: 0deg;  --flip: -1; --d: 0.08s;">
+                </div>
+            </div>
+
+            <!-- 文字區 -->
+            <div class="person-info">
+                <span class="num reveal">(01)</span>
+                <h2 class="name after-only">陳酥魚</h2>
+
+                <h3 class="dish before-only reveal">黑松露燒賣</h3>
+                <p class="dish-en before-only reveal">Black Truffle Soul-Mate</p>
+
+                <div class="person-intro after-only">
+                    <p>擁有多年廚房實戰經驗，經過老廚師專業培訓</p>
+                    <p>甚至已累積製作燒賣的實績</p>
+                    <p>隨身攜帶的巨型打蛋器顯示其不可忽視的能力</p>
+                    <p>可謂燒賣職人</p>
+                    <p>完全是本場比賽值得關注的強勁競爭者</p>
+                </div>
+
+                <p class="motto after-only"><span>別擋我的路</span></p>
+                <ul class="motto-small after-only">
+                    <li>別擋我的路</li>
+                    <li>別擋我的路</li>
+                    <li>別擋我的路</li>
+                </ul>
+            </div>
+
+            <!-- 四散的黑色小字：位置每個人自己設 -->
+            <p class="scatter after-only" style="--x: 25%; --y: 10%;">cssyu6./&gt;</p>
+            <p class="scatter after-only" style="--x: 88%; --y: 50%;">do u luv<br>soul_mate???</p>
+            <p class="scatter after-only" style="--x: 8%; --y: 92%;">age<br>:21&#40;</p>
+
+        </section>
+
+        <!-- 芬 -->
+        <section class="person cont">
+
+            <div class="photo-wrap reveal" style="--photo-h: 50vh; --photo-top: 50%; --photo-x: -4%;">
+                <img src="image/cont/cont_comb_002.png" alt="參賽者 阿芬師" class="person-photo photo-main">
+                <img src="image/cont/cont_comb_002.png" alt="" class="person-photo photo-ghost">
+
+                <img src="image/cont/sm_002.png" alt="" class="face before-only" style="--x: 25%; --y: 16%; --w: 45%;">
+
+                <svg class="zoom-line after-only" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polyline points="70,72 28,120" pathLength="1" />
+                </svg>
+
+                <div class="detail after-only" style="--x: -1%; --y: 95%; --w: 28%; --origin-y: 50%;">
+                    <img src="image/cont/detail_002.png" alt="">
+                </div>
+            </div>
+
+            <div class="person-info">
+                <span class="num reveal">(02)</span>
+                <h2 class="name after-only">阿芬師</h2>
+
+                <h3 class="dish before-only reveal">蟹黃燒賣</h3>
+                <p class="dish-en before-only reveal">Crab Roe Soul-Mate</p>
+
+                <div class="person-intro after-only">
+                    <p>有時候走在路上就似縮 挖 媽抖明星</p>
+                </div>
+
+                <p class="motto after-only"><span>Happy Enjoy Love Peace</span></p>
+                <ul class="motto-small after-only">
+                    <li>Happy Enjoy Love Peace</li>
+                    <li>Happy Enjoy Love Peace</li>
+                    <li>Happy Enjoy Love Peace</li>
+                </ul>
+            </div>
+
+            <p class="scatter after-only" style="--x: 40%; --y: 10%;">iluvthestrokesss686&lt;3</p>
+
+
+        </section>
+
+        <!-- 評審 
+        <section class="person judge" id="judges">
+            <img src="image/judge/Judge_000.webp" alt="judge1" class="person-photo">
+            <div class="person-info"> ... </div>
+        </section>
+
+        <section class="person judge">
+            ...
+        </section>
+        -->
+
+        <section class="person interlude" id="judges">
+            <span class="num reveal">(01)</span>
+            <h2 class="soon-title reveal">敬請期待...</h2>
+            <p class="soon-en reveal">Coming Soon...</p>
+
+            <div class="branch-wrap reveal">
+                <img src="image/sakura/sakura_004.png" alt="" class="branch">
+
+                <svg class="branch-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <line class="bl" style="--n: 0;" x1="53" y1="17" x2="63" y2="9" pathLength="1" />
+                    <line class="bl" style="--n: 1;" x1="16" y1="36" x2="22" y2="30" pathLength="1" />
+                    <line class="bl" style="--n: 2;" x1="30" y1="48" x2="37" y2="51" pathLength="1" />
+                    <line class="bl bl-red" style="--n: 3;" x1="56" y1="86" x2="62" y2="79" pathLength="1" />
+                </svg>
+
+                <span class="branch-tag" style="--n: 0; --x: 41%; --y: 19%;">(01)I'm</span>
+                <span class="branch-tag" style="--n: 1; --x: -4%; --y: 37%;">(02)Waiting</span>
+                <span class="branch-tag" style="--n: 2; --x: 15%; --y: 45%;">(03)For</span>
+                <span class="branch-tag tag-red" style="--n: 3; --x: 43%; --y: 88%;">(04)You</span>
+
+                <span class="smile">:)</span>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+
+</html>
