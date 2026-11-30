@@ -358,6 +358,26 @@ main {
   transform: perspective(1200px) rotateY(-25deg);
 }
 
+/* 收尾：總數是偶數時，在最後一頁的底部補半個梯形 */
+.person:nth-of-type(even):last-of-type::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -40%;
+  width: 180%;
+  bottom: -40vh;
+  height: 80vh;
+  background: #42A5F6;
+  border-radius: 70px;
+  filter: blur(40px);
+  transform: perspective(1200px) rotateY(-25deg);   /* 第 2、6、10⋯個收尾：左小右大 */
+}
+
+/* 第 4、8、12⋯個收尾：方向相反 */
+.person:nth-of-type(4n):last-of-type::after {
+  transform: perspective(1200px) rotateY(25deg);
+}
+
 /* ---------- 人物版面：照片區 ---------- */
 .photo-wrap {
   position: absolute;
@@ -1083,7 +1103,7 @@ html:has(.rules-page) {
   margin: 0;
 }
 
-.interlude .num   { left: 15%; top: 28%; }
+.person.interlude .num { left: 15%; top: 28%; }
 
 .soon-title {
   left: 23%;
