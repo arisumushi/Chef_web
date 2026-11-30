@@ -45,6 +45,7 @@ function petalShower(count = 70) {//數量
         p.style.setProperty("--spin", Math.random() * 720 + "deg");        // 旋轉角度
 
         p.addEventListener("animationend", () => p.remove());       // 飄完就刪掉
+        face.addEventListener("click", startReveal);
         document.body.appendChild(p);
     }
 }
