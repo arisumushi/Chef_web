@@ -956,6 +956,93 @@ main {
   }
 }
 
+/* ========== 射擊（只有 has-gun 的人） ========== */
+.has-gun {
+  --gun-start: calc(var(--motto-start) + 1.5s);   /* 格言落地後槍出現 */
+  --fire: calc(var(--gun-start) + 0.6s);          /* 開槍的時間點 */
+  --bullet-dur: 0.5s;                             /* 子彈飛出畫面要多久 */
+  --hit: calc(var(--fire) + 0.25s);               /* 子彈穿過格言的時間點 */
+  --gun-out: calc(var(--fire) + 0.6s);
+}
+
+.gun,
+.bullet,
+.muzzle-flash {
+  position: absolute;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;        /* 不擋住燒賣的點擊 */
+  z-index: 3;
+}
+
+/* 火光：用漸層畫的 */
+.muzzle-flash {
+  width: 5vw;
+  aspect-ratio: 1;
+  margin: -2.5vw 0 0 -2.5vw;   /* 讓 left、top 指的是火光中心 */
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #ffe066 30%, #ff8a00 55%, transparent 70%);
+}
+
+/* 槍：淡入，開槍時往後震一下 */
+.has-gun.revealed .gun {
+  animation:
+    gunIn 0.5s ease-out var(--gun-start) both,
+    gunRecoil 0.25s ease-out var(--fire) both,
+    gunOut 0.4s ease-in var(--gun-out) forwards;
+}
+
+@keyframes gunIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes gunRecoil {
+  0%   { translate: 0 0;   rotate: 0deg; }
+  30%  { translate: 2vw 0; rotate: -8deg; }
+  100% { translate: 0 0;   rotate: 0deg; }
+}
+
+/* 火光：瞬間閃一下 */
+.has-gun.revealed .muzzle-flash {
+  animation: flash 0.15s ease-out var(--fire) forwards;
+}
+
+@keyframes flash {
+  0%   { opacity: 1; scale: 0.3; }
+  50%  { opacity: 1; scale: 1.2; }
+  100% { opacity: 0; scale: 1.4; }
+}
+
+/* 子彈：往左直線飛出畫面 */
+.has-gun.revealed .bullet {
+  animation: bulletFly var(--bullet-dur) linear var(--fire) forwards;
+}
+
+@keyframes bulletFly {
+  from { opacity: 1; translate: 0 0; }
+  to   { opacity: 1; translate: -110vw 0; }
+}
+
+/* 格言：被子彈穿過時晃一下 */
+.has-gun.revealed .motto span {
+  animation: mottoShake 0.45s ease-out var(--hit) both;
+}
+
+@keyframes mottoShake {
+  0%   { translate: 0 0; }
+  20%  { translate: -0.15em 0.05em; }
+  40%  { translate: 0.12em -0.05em; }
+  60%  { translate: -0.08em 0.03em; }
+  80%  { translate: 0.04em 0; }
+  100% { translate: 0 0; }
+}
+
+@keyframes gunOut {
+  from { scale: 1; opacity: 1; }
+  to   { scale: 0; opacity: 0; }
+}
+
 /* ========== 嘉賓頁懸浮切換鈕 ========== */
 html {
   scroll-behavior: smooth;
